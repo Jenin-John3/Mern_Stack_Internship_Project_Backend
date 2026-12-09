@@ -10,7 +10,7 @@ function cookieOptions() {
   return {
     httpOnly: true, // JavaScript cannot read the cookie -> safer against XSS
     secure: env.isProduction, // HTTPS only in production
-    sameSite: "lax",
+    sameSite: env.isProduction ? "none" : "lax", // "none" required for cross-site cookies (Vercel -> Render)
     path: "/",
   };
 }

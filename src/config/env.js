@@ -11,9 +11,17 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+function parseClientUrl(value) {
+  const urls = value
+    .split(",")
+    .map((u) => u.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  return urls.length === 1 ? urls[0] : urls;
+}
+
 module.exports = {
   port: process.env.PORT || 5000,
-  clientUrl: process.env.CLIENT_URL,
+  clientUrl: parseClientUrl(process.env.CLIENT_URL),
   mongoUri: process.env.MONGODB_URI,
   jwtSecret: process.env.JWT_SECRET,
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "1d",
